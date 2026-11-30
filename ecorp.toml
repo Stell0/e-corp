@@ -1,9 +1,17 @@
 organization = "E-Corp"
 ceo_role = "profiles/ceo.md"
 ceo_directory_id = "ecorp-ceo"
-workers = ["developer", "reviewer", "tester"]
+workers = ["developer", "reviewer", "tester", "copywriter"]
 groups = ["humans", "agents", "hermes-owners", "ecorp", "management", "infrastructure"]
-skills = ["ecorp-bootstrap", "ecorp-reconcile", "hermes-management", "ns8-management", "ecorp-services", "ecorp-portfolio", "ecorp-delivery"]
+skills = ["ecorp-bootstrap", "ecorp-reconcile", "hermes-management", "ns8-management", "ecorp-services", "ecorp-portfolio", "ecorp-delivery", "ecorp-knowledge"]
+
+[[roles]]
+id = "communications-lead"
+owner = "E-Corp"
+role = "profiles/communications-lead.md"
+mandate = "departments/communications.md"
+profile = "communications-lead"
+enabled = false
 
 # An enabled mandate enters planning. Authority to act comes from the approved mandate and grants.
 [[projects]]

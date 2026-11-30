@@ -4,3 +4,8 @@ owner = "stefanof"
 primary_agent = "kabutojira"
 # Owner must select nextcloud or ibay after inventory.
 storage = "undecided"
+
+[knowledge]
+endpoint = "https://c0.makako.sf.nethserver.net/mcp"
+oauth_issuer = "https://c0.makako.sf.nethserver.net/oauth"
+# Record mcp_server and space UUIDs after authenticated adoption.

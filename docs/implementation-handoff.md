@@ -1,6 +1,6 @@
 # Deployment handoff
 
-The implementation is a portfolio, a set of role briefs and seven Hermes skills. The existing CEO interprets the manifest. Python validates the checkout offline. Hermes supplies profile discovery, skill loading, delegation, scheduling and durable task dispatch. Reusing these facilities keeps deployment state in the systems that own it and makes recovery possible with standard operator tools.
+The existing CEO interprets the roster, role briefs, adopted mandates and eight Hermes skills. Python validates the checkout and renders managed sections offline. Hermes supplies profile discovery, skill loading, delegation, scheduling and durable dispatch. C0 supplies scoped knowledge, evidence and revisions through its authenticated native connection.
 
 For live evidence, operator interventions and remaining blockers on the first target, see the [Makako deployment journal](makako-deployment.md).
 
@@ -17,6 +17,8 @@ Before the first change obtain:
 - Verified owner/runtime/profile mapping, working unprivileged Hermes CLI and ordinary gateway, baseline Codex/provider canary through the original agent, confirmed backup inventory and operator-controlled recovery location.
 - For each dependent step, an approved service endpoint or installable artifact, node capacity, DNS/TLS, provider domain, tenant/project/space IDs, write scopes, quota and backup. Confirm one storage choice and update the reviewed binding. Record checks pending for missing dependencies.
 
+For the workforce pilot, also obtain explicit mandate and budget, a demonstrated execution boundary, distinct C0 principals in the selected-people space, and approved recovery, restart and cleanup windows. The checked-in communications example ships disabled. The endpoint and issuer in the Makako binding identify observed discovery. Record the Hermes MCP name and space UUIDs only after adoption and authenticated readback.
+
 ## Delivering the reviewed skills inside the container
 
 Choose a durable runtime-visible directory for the approved checkout and deployment binding. The reference NS8 unit recreates the container and mounts only the agent volume at /opt/data. A directory copied into the container image layer disappears on recreation. A read-only file in an agent-writable parent can be replaced. Check the installed module for a supported read-only mount or an operator-controlled persistent path with protected ancestors. Verify from the effective Hermes UID with a disposable sibling fixture, record the mount/ownership evidence, then repeat after a controlled service recreation. Do not edit the vendor unit or change ownership of the agent home to force this layout.
@@ -25,7 +27,7 @@ If the stock installation offers only the writable owner volume, the Founder can
 
 ## Deployment sequence
 
-Begin in the existing primary with the README bootstrap prompt and run the offline preflight. Use the ordered [bootstrap checkpoints](../bootstrap/README.md) for discovery, plan, approvals, application and transfer. On resume use the same deployment, inspect the checkpoint and re-inventory the actual IDs. A GitLab outage permits use of a verified alternate source until the protected GitLab project has the same revision. A C0 outage leaves pending decision receipts in approved private storage. Both systems must pass readback before declaring full bootstrap.
+Begin in the existing primary with the README bootstrap prompt and run offline preflight. Follow the [bootstrap checkpoints](../bootstrap/README.md) for discovery, approvals, application and transfer. Upgrade the existing registration using the exact prior skill directory from recovery. On resume inspect the same deployment and stable IDs. A GitLab outage permits a verified alternate source. During a C0 outage retain pending decisions in private storage and resume against the same space and subject. Use the [workforce and knowledge acceptance procedure](workforce-knowledge-acceptance.md) to verify native dispatch and independent evidence reuse.
 
 [Hermes runtime evidence](hermes.md) covers two version-specific profile creation paths, profile storage and credentials, native skills, Kanban, delegation, cron and Telegram. [NS8 source and discovery commands](platform.md) cover the management interfaces, LDAP binding, service account, backup and module configuration behavior. The NS8 agent array controls entire runtimes. Pass no PM roster to module configuration.
 

@@ -1,0 +1,6 @@
+host = "makako.sf.nethserver.net"
+module = "hermes-agent9"
+owner = "stefanof"
+primary_agent = "kabutojira"
+# Owner must select nextcloud or ibay after inventory.
+storage = "undecided"

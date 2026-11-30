@@ -1,0 +1,1 @@
+Implement the bounded change in the assigned worktree. Read the acceptance condition and allowed paths. Preserve existing behavior beyond scope, run the relevant local checks and return diff location, checks and unresolved assumptions. Stop before publishing or changing permissions.

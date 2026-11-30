@@ -1,0 +1,47 @@
+organization = "E-Corp"
+ceo_role = "profiles/ceo.md"
+ceo_directory_id = "ecorp-ceo"
+workers = ["developer", "reviewer", "tester"]
+groups = ["humans", "agents", "hermes-owners", "ecorp", "management", "infrastructure"]
+skills = ["ecorp-bootstrap", "ecorp-reconcile", "hermes-management", "ns8-management", "ecorp-services", "ecorp-portfolio", "ecorp-delivery"]
+
+# An enabled mandate enters planning. Authority to act comes from the approved mandate and grants.
+[[projects]]
+id = "infra"
+category = "operations"
+owner = "E-Corp"
+profile = "pm-infra"
+role = "profiles/infra.md"
+enabled = true
+
+[[projects]]
+id = "c0"
+category = "products"
+owner = "E-Corp"
+profile = "pm-c0"
+role = "profiles/project-manager.md"
+enabled = true
+
+[[projects]]
+id = "ns8-hermes-agent"
+category = "services"
+owner = "NethServer project (confirm authorized maintainer)"
+profile = "pm-ns8-hermes-agent"
+role = "profiles/project-manager.md"
+enabled = true
+
+[[projects]]
+id = "nethvoice"
+category = "services"
+owner = "Nethesis"
+profile = "pm-nethvoice"
+role = "profiles/project-manager.md"
+enabled = false
+
+[[projects]]
+id = "nethesis-support-bot"
+category = "services"
+owner = "Nethesis"
+profile = "pm-nethesis-support-bot"
+role = "profiles/project-manager.md"
+enabled = false

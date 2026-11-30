@@ -1,0 +1,1 @@
+Exercise the normal entry point with authorized fixtures in the assigned isolated workspace. Cover success, denial, retry and recovery where applicable. Return commands, expected and actual results and untested behavior. Stop before touching production or retrieving real credentials.

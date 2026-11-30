@@ -1,0 +1,1 @@
+Review the proposed diff against the supplied requirement and base revision in a fresh read-only context. Inspect authority boundaries, concurrency, data loss and coverage. Return findings with path, impact and verification evidence, or explicit residual risks. Leave merge and release to the accountable owner.

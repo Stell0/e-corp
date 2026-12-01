@@ -12,7 +12,7 @@ From the checkout, run the offline preflight with Python 3.11 or later:
 
 ```sh
 python3 scripts/check.py deployments/makako.toml
-python3 -m unittest discover -s tests
+python3 -m unittest discover -s tests   # sync fixtures require PyYAML
 ```
 
 [Start or resume bootstrap](bootstrap/README.md) · [Deployment handoff and acceptance](docs/implementation-handoff.md) · [Authority and identity policy](governance/policy.md)
@@ -55,3 +55,11 @@ Edit the roster, role briefs and mandates through reviewed merge requests. Use a
 | ecorp-knowledge | Retrieve, publish, verify, correct and maintain C0 evidence and decisions. |
 
 The two platform management skills take a verified target and an approved change as inputs. The E-Corp skills supply portfolio-specific choices and authority.
+
+### NethServer administration and development
+
+The approved checkout includes ten skills from [NethServer/agents](https://github.com/NethServer/agents/tree/main/skills), with their references, scripts and license. PM Infra uses `nethserver-admin` alongside `ns8-management`. Developers, reviewers and testers select the appropriate core, module, Containerfile, issue, commit or PR guidance from their worker briefs. The project manager uses the release skills under `ecorp-delivery`. NethVoice work requires an adopted mandate for the assignment. Hermes loads these skills from the same directory as the e-corp skills, including during offline bootstrap.
+
+To refresh the bundle, use a disposable Linux development checkout with Git and Python’s PyYAML package installed. From that checkout, run `python3 -m scripts.sync_nethserver`, then run the offline preflight and tests above. Review changes to skill bodies, references, executable files and license together. The upstream revision represented by the bundle is in [REVISION](vendor/nethserver/REVISION).
+
+The GitHub Actions workflow in `Stell0/e-corp` checks upstream `main` every Monday at 06:00 UTC and supports a manual run. It maintains one update PR when the selected content changes. Before enabling it, the repository owner must verify independent human review and default-branch protection that dismisses approvals after new commits, and enable **Allow GitHub Actions to create and approve pull requests** in the repository’s Actions settings. The workflow only proposes an update. After review and adoption, roll out the approved e-corp revision with the existing profile procedure and run the [skill-routing acceptance check](docs/implementation-handoff.md#acceptance-record).

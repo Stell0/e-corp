@@ -154,6 +154,16 @@ class SkillRegistrationTests(unittest.TestCase):
             self.assertEqual((sibling / "SOUL.md").read_bytes(), initial_soul)
 
             with patch.dict(os.environ, {"HERMES_HOME": str(home)}):
+                shadow = home / "other-skills/nethserver-pr"
+                shadow.mkdir(parents=True)
+                (shadow / "SKILL.md").write_bytes((ROOT / "skills/nethserver-pr/SKILL.md").read_bytes())
+                conflicting = initial_config.replace(b"/local,", f"{shadow.parent},".encode())
+                config.write_bytes(conflicting)
+                with self.assertRaises(SystemExit), redirect_stderr(StringIO()):
+                    invoke("--apply")
+                self.assertEqual(config.read_bytes(), conflicting)
+                self.assertEqual(soul.read_bytes(), initial_soul)
+                config.write_bytes(initial_config)
                 for bad_metadata in ("text <!-- END E-CORP -->", "Approved organizational checkout: /other"):
                     section = (f"<!-- BEGIN E-CORP -->\nApproved organizational checkout: {ROOT}\n"
                                f"{bad_metadata}\n<!-- END E-CORP -->")

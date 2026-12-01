@@ -103,6 +103,26 @@ def check_knowledge(binding):
     unique(space_ids, "knowledge space UUID")
 
 
+def nethserver_skills(org):
+    imported = org.get("nethserver_skills", [])
+    require(isinstance(imported, list), "Expected a list of NethServer skills")
+    unique([*org["skills"], *(slug(name) for name in imported)], "skill name")
+    return imported
+
+
+def check_imported_skill(name, body):
+    # Upstream adds model, license and nested metadata to its one-line identity fields.
+    lines = body.splitlines()
+    error = f"Invalid upstream skill front matter: {name}"
+    require(lines and lines[0] == "---" and "---" in lines[1:], error)
+    end = lines.index("---", 1)
+    header = lines[1:end]
+    require([line for line in header if line.startswith("name:")] == [f"name: {name}"], error)
+    descriptions = [line for line in header if line.startswith("description:")]
+    require(len(descriptions) == 1 and re.fullmatch(r"description: \S.*", descriptions[0])
+            and any(line.strip() for line in lines[end + 1:]), error)
+
+
 def check(root, deployment):
     target = load(deployment)
     fields = {"host", "module", "owner", "primary_agent", "storage"}
@@ -131,6 +151,8 @@ def check(root, deployment):
         require(lines[:2] == ["---", f"name: {skill}"] and len(lines) >= 5
                 and re.fullmatch(r"description: [^:#\n]+", lines[2])
                 and lines[3] == "---", f"Invalid skill front matter: {skill}")
+    for skill in nethserver_skills(org):
+        check_imported_skill(skill, content(root, f"skills/{skill}/SKILL.md"))
 
     roles = org.get("roles", [])
     projects = org.get("projects", [])

@@ -24,7 +24,7 @@ python3 -m unittest discover -s tests
 - `ecorp.toml` can declare CEO-only, department and organization-wide roles, and projects. A role names its brief and charter. Its optional `profile` names a permanent holder. An omitted profile leaves the function available for separate adoption by an existing officer. A project can keep its own `profile` and `role`, or refer to a staffed `accountable_role`.
 - `python3 scripts/check.py <deployment-file> --role <selector>` renders the managed SOUL section. Use `ceo`, an enabled role ID or an enabled project ID. A linked project renders the same complete section as its holder, with enabled project mandates in project-ID order. `scripts.profile_policy` previews and applies only to the holder's verified home. [Profile policy and release migration](docs/hermes.md#load-instructions-from-a-reviewed-revision)
 - The optional deployment `[knowledge]` records HTTPS `endpoint` and `oauth_issuer`. Add the verified Hermes `mcp_server` name and `[knowledge.spaces]` aliases with UUIDs after adoption. A missing binding or grant blocks the affected C0 operation. Offline work can continue. [Workforce and knowledge acceptance](docs/workforce-knowledge-acceptance.md)
-- The Communications Lead example ships disabled. Activation requires an adopted mandate, controlled dispatch, verified access and budget. Keep its temporary Copywriter in `profiles/workers/`.
+- The Communications Lead example ships disabled. Activation requires an adopted mandate, an approved budget and a check of existing assignments. Verify C0 access before C0 work. Keep its temporary Copywriter in `profiles/workers/`. [Pilot procedure](docs/workforce-knowledge-acceptance.md)
 
 ## Sources of truth
 

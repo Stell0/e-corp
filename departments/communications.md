@@ -8,5 +8,5 @@
 - Budget and resources — Use disposable synthetic inputs and the approved run ceiling. The shipped charter allocates no spending or model budget.
 - Permissions — No active grants. A pilot receipt must name the Hermes profile, app subject, operations and permitted `communications-pilot` space alias.
 - Approval — The Founder adopts the pilot mandate, scope and budget. The relevant owner approves external data, recipients or publication separately.
-- Escalation — Hold work and contact the CEO if the claim lacks evidence, budget expires, or subject, space or execution boundary cannot be verified.
+- Escalation — Hold the affected work and contact the CEO if the claim lacks evidence, budget expires, or its required C0 subject, space or grant cannot be verified.
 - Data handling — Pilot inputs and outputs are synthetic and internal. Use only the selected audience and approved space. Keep the blind test answer outside Kanban and retain or clean up disposable records under the pilot receipt.

@@ -7,7 +7,7 @@ from pathlib import Path
 import stat
 import tempfile
 
-from scripts.check import ROOT, check, render_role, require, selected_holder
+from scripts.check import ROOT, check, nethserver_skills, render_role, require, selected_holder
 
 
 BEGIN = b"<!-- BEGIN E-CORP -->"
@@ -172,7 +172,8 @@ def main():
         verify_skill_origin(soul_before[1], directory, args.previous_skills_dir)
         changes = (
             (config, config_before, update_config(
-                config_before[1], directory, args.previous_skills_dir, org["skills"])),
+                config_before[1], directory, args.previous_skills_dir,
+                [*org["skills"], *nethserver_skills(org)])),
             (soul, soul_before, update_role(soul_before[1], section)),
         )
     except Exception as error:

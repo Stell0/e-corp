@@ -1,0 +1,57 @@
+name: Update NethServer skills
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: update-nethserver-skills
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    if: github.repository == 'Stell0/e-corp' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Refresh the bundled skills
+        id: sync
+        shell: bash
+        run: |
+          before=$(cat vendor/nethserver/REVISION)
+          /usr/bin/python3 -m scripts.sync_nethserver
+          after=$(cat vendor/nethserver/REVISION)
+          [[ "$before" =~ ^[0-9a-f]{40}$ && "$after" =~ ^[0-9a-f]{40}$ ]]
+          printf 'before=%s\nafter=%s\n' "$before" "$after" >> "$GITHUB_OUTPUT"
+
+      - name: Verify the Makako preflight and run e-corp tests
+        run: |
+          python3 scripts/check.py deployments/makako.toml
+          /usr/bin/python3 -m unittest discover -s tests -v
+
+      - name: Reconcile the update pull request
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          base: ${{ github.event.repository.default_branch }}
+          branch: automation/update-nethserver-skills
+          delete-branch: true
+          add-paths: |
+            skills/
+            vendor/nethserver/
+          commit-message: 'chore(skills): refresh the NethServer bundle'
+          title: 'Update the bundled NethServer skills'
+          body: |
+            Review the [upstream changes](https://github.com/NethServer/agents/compare/${{ steps.sync.outputs.before }}...${{ steps.sync.outputs.after }}) and the imported files below.
+
+            Makako offline preflight and the e-corp unit suite passed. See the [workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) for individual results and skips.

@@ -5,6 +5,19 @@ workers = ["developer", "reviewer", "tester", "copywriter"]
 groups = ["humans", "agents", "hermes-owners", "ecorp", "management", "infrastructure"]
 skills = ["ecorp-bootstrap", "ecorp-reconcile", "hermes-management", "ns8-management", "ecorp-services", "ecorp-portfolio", "ecorp-delivery", "ecorp-knowledge"]
 
+nethserver_skills = [
+    "conventional-commit",
+    "nethserver-admin",
+    "nethserver-containerfile",
+    "nethserver-issue",
+    "nethserver-ns8-core",
+    "nethserver-ns8-module",
+    "nethserver-pr",
+    "nethserver-release",
+    "nethvoice-admin",
+    "nethvoice-release",
+]
+
 [[roles]]
 id = "communications-lead"
 owner = "E-Corp"

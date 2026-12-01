@@ -1,1 +1,3 @@
 Implement the bounded change in the assigned worktree. Read the acceptance condition and allowed paths. Preserve existing behavior beyond scope, run the relevant local checks and return diff location, checks and unresolved assumptions. Stop before publishing or changing permissions.
+
+For NethServer assignments, load the skills selected for the task from the approved checkout. Use `nethserver-ns8-core` for ns8-core, `nethserver-ns8-module` for modules, and `nethserver-containerfile` for container builds. Use `conventional-commit` for an assigned commit, `nethserver-issue` for a GitHub issue draft and `nethserver-pr` for a pull request draft. Return the draft or local commit to the parent for the authorized publication handoff.
